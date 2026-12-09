@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Kumar — Personal Resume</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Base Typography & Smooth Rendering */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #07090e;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Rich Ambient Gradient Mesh (Seamless Fallback when local background isn't loaded) */
+        .ambient-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background-color: #07090e;
+            background-image:
+                radial-gradient(at 15% 15%, rgba(56, 76, 138, 0.42) 0px, transparent 52%),
+                radial-gradient(at 85% 20%, rgba(180, 120, 48, 0.24) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(30, 58, 138, 0.30) 0px, transparent 55%),
+                radial-gradient(at 80% 80%, rgba(15, 23, 42, 0.85) 0px, transparent 60%);
+            transition: background 0.4s ease;
+        }
+
+        body.light-glass .ambient-mesh {
+            background-color: #e2e8f0;
+            background-image:
+                radial-gradient(at 15% 15%, rgba(147, 197, 253, 0.55) 0px, transparent 52%),
+                radial-gradient(at 85% 20%, rgba(253, 230, 138, 0.45) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(199, 210, 254, 0.55) 0px, transparent 55%);
+        }
+
+        /* Fixed Full-Screen College Background Image Layer */
+        .campus-bg-wrap {
+            position: fixed;
+            inset: -24px;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .campus-bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(11px) saturate(1.08);
+            transform: scale(1.04);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .campus-bg-img.loaded {
+            opacity: 1;
+        }
+
+        /* Dark Obsidian Atmospheric Vignette Overlay */
+        .campus-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 50% 18%, rgba(12, 16, 26, 0.48) 0%, rgba(6, 8, 13, 0.84) 100%),
+                linear-gradient(180deg, rgba(10, 12, 18, 0.58) 0%, rgba(7, 9, 14, 0.80) 100%);
+            transition: background 0.4s ease;
+            pointer-events: none;
+        }
+
+        /* Frosted Light Glass Mode Overlay */
+        body.light-glass .campus-overlay {
+            background:
+                radial-gradient(circle at 50% 18%, rgba(248, 250, 252, 0.45) 0%, rgba(203, 213, 225, 0.78) 100%),
+                linear-gradient(180deg, rgba(248, 250, 252, 0.52) 0%, rgba(226, 232, 240, 0.72) 100%);
+        }
+
+        /* Apple visionOS / macOS Frosted Glass Panel */
+        .glass-panel {
+            background: rgba(16, 20, 29, 0.58);
+            backdrop-filter: blur(28px) saturate(160%);
+            -webkit-backdrop-filter: blur(28px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow:
+                0 28px 60px -15px rgba(0, 0, 0, 0.62),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.20);
+            transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        body.light-glass .glass-panel {
+            background: rgba(255, 255, 255, 0.66);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 24px 55px -15px rgba(15, 23, 42, 0.15),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+            color: #0f172a;
+        }
+
+        /* Nested Frosted Sub-Cards */
+        .glass-subcard {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.095);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+
+        body.light-glass .glass-subcard {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+        }
+
+        /* Cursor-Tracking Liquid-Glow Hover Sheen */
+        .liquid-glow {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid-glow::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255, 255, 255, 0.13),
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.28s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body.light-glass .liquid-glow::before {
+            background: radial-gradient(
+                240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255, 255, 255, 0.75),
+                transparent 70%
+            );
+        }
+
+        .liquid-glow:hover::before {
+            opacity: 1;
+        }
+
+        .liquid-glow > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Top Floating Utility Pills */
+        .utility-pill {
+            background: rgba(16, 20, 29, 0.62);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(241, 245, 249, 0.92);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .utility-pill:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        body.light-glass .utility-pill {
+            background: rgba(255, 255, 255, 0.74);
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            color: #0f172a;
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        body.light-glass .utility-pill:hover {
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        /* Semantic Text & Chip Overrides */
+        .text-primary { color: #f8fafc; }
+        .text-secondary { color: #cbd5e1; }
+        .text-muted { color: #94a3b8; }
+
+        body.light-glass .text-primary { color: #0f172a; }
+        body.light-glass .text-secondary { color: #334155; }
+        body.light-glass .text-muted { color: #64748b; }
+        body.light-glass .divider-line { border-color: rgba(15, 23, 42, 0.10); }
+        body.light-glass .glass-chip {
+            background: rgba(15, 23, 42, 0.06);
+            border-color: rgba(15, 23, 42, 0.11);
+            color: #1e293b;
+        }
+        body.light-glass .avatar-ring {
+            background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(226,232,240,0.82));
+            border-color: rgba(15, 23, 42, 0.14);
+        }
+        body.light-glass .badge-pursuing {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #047857;
+        }
+        body.light-glass .badge-spec {
+            background: rgba(59, 130, 246, 0.12);
+            border-color: rgba(59, 130, 246, 0.28);
+            color: #1d4ed8;
+        }
+
+        /* Manual Horizontal Gallery Track */
+        .gallery-track {
+            display: flex;
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Hide Scrollbar on Thumbnail Strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Toast Notification */
+        #toast {
+            transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Clean Executive Print / Save PDF Styles */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .ambient-mesh,
+            .campus-bg-wrap,
+            .campus-overlay,
+            .no-print,
+            #toast,
+            #lightbox {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .glass-panel {
+                background: #ffffff !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+                border-radius: 12px !important;
+                break-inside: avoid;
+                margin-bottom: 14px !important;
+            }
+            .glass-subcard {
+                background: #f8fafc !important;
+                border: 1px solid #e2e8f0 !important;
+                box-shadow: none !important;
+            }
+            .text-primary { color: #0f172a !important; }
+            .text-secondary { color: #334155 !important; }
+            .text-muted { color: #64748b !important; }
+            .glass-chip {
+                background: #f1f5f9 !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #1e293b !important;
+            }
+            .avatar-ring {
+                background: #f1f5f9 !important;
+                border: 2px solid #cbd5e1 !important;
+            }
+            a {
+                text-decoration: none !important;
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-white/20 selection:text-white">
+
+    <!-- 1. Ambient Gradient Mesh + Fixed College Background -->
+    <div class="ambient-mesh" aria-hidden="true"></div>
+    <div class="campus-bg-wrap" aria-hidden="true">
+        <img id="campusBgImg" src="1000019682_2.jpg" alt="" class="campus-bg-img"
+            onload="this.classList.add('loaded')"
+            onerror="this.classList.remove('loaded')">
+    </div>
+    <div class="campus-overlay" aria-hidden="true"></div>
+
+    <!-- 2. Top-Right Floating Utility Bar -->
+    <div class="no-print fixed top-4 right-4 sm:top-6 sm:right-6 z-40 flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" title="Toggle Glass Tint"
+            class="utility-pill liquid-glow flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium tracking-wide cursor-pointer">
+            <svg id="themeIconDark" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg id="themeIconLight" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+            <span id="themeLabel" class="hidden sm:inline">Light Glass</span>
+        </button>
+
+        <button id="printBtn" type="button" title="Print or Save as PDF"
+            class="utility-pill liquid-glow flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium tracking-wide cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+            </svg>
+            <span class="hidden sm:inline">Save PDF</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <main class="min-h-screen w-full max-w-3xl mx-auto px-4 sm:px-6 pt-20 pb-12 space-y-6">
+
+        <!-- 3. Header / Hero Frosted Glass Card -->
+        <section class="glass-panel rounded-[2rem] p-6 sm:p-10 text-center">
+            <!-- Interactive Circular Profile Photo Slot -->
+            <div class="relative inline-block group mb-5">
+                <input type="file" id="avatarInput" accept="image/*" class="hidden" aria-label="Upload Profile Photo">
+                <button id="avatarTrigger" type="button" title="Click to preview profile photo"
+                    class="avatar-ring relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-white/25 bg-white/10 shadow-2xl flex items-center justify-center overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/40 transition-transform duration-300 group-hover:scale-[1.03]">
+                    <span id="avatarMonogram" class="text-3xl sm:text-4xl font-semibold tracking-tight text-primary select-none">
+                        AK
+                    </span>
+                    <img id="avatarPreview" src="" alt="Abhishek Kumar" class="hidden w-full h-full object-cover">
+
+                    <!-- Hover Upload Hint -->
+                    <div class="no-print absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center text-white px-2">
+                        <svg class="w-5 h-5 mb-1 opacity-90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <circle cx="12" cy="13" r="3"></circle>
+                        </svg>
+                        <span class="text-[10px] font-medium tracking-wide leading-tight">Preview photo</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Name, Subtitle & Location -->
+            <h1 class="text-primary text-3xl sm:text-4xl font-semibold tracking-tight">
+                Abhishek Kumar
+            </h1>
+            <p class="mt-2 text-secondary text-sm sm:text-base font-medium">
+                MBA Candidate (Marketing) &middot; BBA Graduate
+            </p>
+            <div class="mt-3.5 flex justify-center">
+                <span class="glass-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.06] border border-white/12 text-slate-200">
+                    <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Bhagalpur, Bihar</span>
+                </span>
+            </div>
+        </section>
+
+        <!-- 4. Personal & Contact Frosted Glass Panel -->
+        <section aria-labelledby="contact-heading" class="glass-panel rounded-[2rem] p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-5 px-1">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <h2 id="contact-heading" class="text-primary text-lg font-semibold tracking-tight">Personal &amp; Contact</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Date of Birth (Shown Strictly Once, No Dotted Format) -->
+                <div class="glass-subcard liquid-glow rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-white/[0.08] border border-white/12 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 text-primary opacity-85" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-muted text-[11px] font-medium uppercase tracking-wider">Date of Birth</p>
+                        <p class="text-primary text-sm font-semibold mt-0.5">05 August 2004</p>
+                    </div>
+                </div>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/maiabhishekrayhoon?lqvp=MXVhNmozdHQ5dm52Mw==" target="_blank" rel="noopener noreferrer"
+                    class="glass-subcard liquid-glow rounded-2xl p-4 flex items-center justify-between gap-3 hover:border-white/25 transition-all">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.08] border border-white/12 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4 text-primary opacity-85" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-muted text-[11px] font-medium uppercase tracking-wider">Instagram</p>
+                            <p class="text-primary text-sm font-semibold mt-0.5 truncate">@maiabhishekrayhoon</p>
+                        </div>
+                    </div>
+                    <svg class="no-print w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+
+                <!-- Email (Full Width with Clickable Mailto + One-Click Copy Button) -->
+                <div class="glass-subcard liquid-glow rounded-2xl p-4 sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                    <a href="mailto:ray225212@gmail.com" class="flex items-center gap-3.5 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.08] border border-white/12 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4 text-primary opacity-85" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-muted text-[11px] font-medium uppercase tracking-wider">Email</p>
+                            <p class="text-primary text-sm font-semibold mt-0.5 truncate">ray225212@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <button id="copyEmailBtn" type="button" title="Copy email address"
+                        class="no-print glass-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-primary transition-colors cursor-pointer shrink-0">
+                        <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                        </svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Education Frosted Glass Panel -->
+        <section aria-labelledby="education-heading" class="glass-panel rounded-[2rem] p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-5 px-1">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <h2 id="education-heading" class="text-primary text-lg font-semibold tracking-tight">Education</h2>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Card 1: MBA (Pursuing) -->
+                <div class="glass-subcard liquid-glow rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="badge-pursuing inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                Pursuing
+                            </span>
+                            <span class="badge-spec inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/15 border border-sky-400/25 text-sky-200">
+                                Specialisation in Marketing
+                            </span>
+                        </div>
+                        <h3 class="text-primary text-base sm:text-lg font-semibold tracking-tight">
+                            Master of Business Administration (MBA)
+                        </h3>
+                        <p class="text-secondary text-sm">
+                            MBA Programme College, TMBU Bhagalpur
+                        </p>
+                    </div>
+
+                    <a href="https://share.google/2NGtHUbPU6bM5XruN" target="_blank" rel="noopener noreferrer"
+                        class="no-print glass-chip inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-primary transition-colors shrink-0">
+                        <span>Visit MBA Programme</span>
+                        <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Card 2: BBA (Graduation) -->
+                <div class="glass-subcard liquid-glow rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <!-- Circular Crest with Clean Typographic Fallback -->
+                        <div class="w-12 h-12 rounded-full bg-white/10 border border-white/20 p-0.5 shrink-0 overflow-hidden shadow-md flex items-center justify-center mt-0.5">
+                            <img id="bbaCrestImg" src="1000019699.jpg" alt="Marwari College Bhagalpur Emblem"
+                                class="w-full h-full object-contain rounded-full bg-white/95"
+                                onerror="this.classList.add('hidden'); document.getElementById('bbaCrestFallback').classList.remove('hidden');">
+                            <span id="bbaCrestFallback" class="hidden text-xs font-bold tracking-tight text-primary">MC</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="glass-chip inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 border border-white/15 text-slate-200">
+                                    Graduation
+                                </span>
+                            </div>
+                            <h3 class="text-primary text-base sm:text-lg font-semibold tracking-tight">
+                                Bachelor of Business Administration (BBA)
+                            </h3>
+                            <p class="text-secondary text-sm">
+                                Marwari College, Bhagalpur (TMBU)
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="https://www.marwaricollegebhagalpur.ac.in/" target="_blank" rel="noopener noreferrer"
+                        class="no-print glass-chip inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-primary transition-colors shrink-0">
+                        <span>Visit College Website</span>
+                        <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Campus Gallery Frosted Glass Panel (100% Manual Controls) -->
+        <section aria-labelledby="gallery-heading" class="no-print glass-panel rounded-[2rem] p-6 sm:p-8">
+            <!-- Gallery Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 px-1">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                    </div>
+                    <h2 id="gallery-heading" class="text-primary text-lg font-semibold tracking-tight">Campus Gallery</h2>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <!-- Discreet Local Photo Preview Picker (for Sandbox Testing) -->
+                    <input type="file" id="localPhotosInput" accept="image/*" multiple class="hidden" aria-label="Preview Local Photos">
+                    <button id="localPhotosBtn" type="button" title="Select local college photos to preview here"
+                        class="glass-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-primary transition-colors cursor-pointer">
+                        <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Preview Local Photos</span>
+                    </button>
+
+                    <!-- Slide Counter Pill -->
+                    <span id="slideCounter" class="glass-chip px-3 py-1.5 rounded-full text-xs font-semibold tabular-nums bg-white/10 border border-white/15 text-primary">
+                        1 / 9
+                    </span>
+                </div>
+            </div>
+
+            <!-- Main Slider Viewport -->
+            <div id="sliderViewport" class="relative rounded-2xl overflow-hidden border border-white/15 bg-black/25 aspect-[4/3] sm:aspect-[16/10] cursor-grab active:cursor-grabbing select-none group">
+                <div id="galleryTrack" class="gallery-track h-full w-full">
+                    <!-- Slides rendered by JS -->
+                </div>
+
+                <!-- Prev / Next Glassy Circular Arrows -->
+                <button id="prevSlideBtn" type="button" aria-label="Previous photo"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button id="nextSlideBtn" type="button" aria-label="Next photo"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+
+                <!-- Bottom Caption Overlay -->
+                <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pt-8 pb-3.5 flex items-end justify-between gap-3 pointer-events-none">
+                    <p id="slideCaption" class="text-white text-xs sm:text-sm font-medium tracking-wide drop-shadow">
+                        MBA Programme College, TMBU Bhagalpur
+                    </p>
+                    <span class="hidden sm:inline-flex items-center gap-1 text-[11px] text-white/75 shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <polyline points="9 21 3 21 3 15"></polyline>
+                            <line x1="21" y1="3" x2="14" y2="10"></line>
+                            <line x1="3" y1="21" x2="10" y2="14"></line>
+                        </svg>
+                        Click to expand
+                    </span>
+                </div>
+            </div>
+
+            <!-- Horizontal Thumbnail Strip (Manual Scroll Only via scrollLeft) -->
+            <div id="thumbnailStrip" class="mt-3.5 flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-0.5">
+                <!-- Thumbnails rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Clean Footer -->
+        <footer class="text-center pt-2 pb-4">
+            <p class="text-muted text-xs tracking-wide">
+                &copy; 2026 Abhishek Kumar &middot; Bhagalpur, Bihar
+            </p>
+        </footer>
+    </main>
+
+    <!-- Frosted Glass Fullscreen Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-2xl p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+        <button id="lightboxClose" type="button" aria-label="Close fullscreen view"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <button id="lightboxPrev" type="button" aria-label="Previous image"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+
+        <button id="lightboxNext" type="button" aria-label="Next image"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <div class="w-full max-h-[78vh] min-h-[260px] flex items-center justify-center rounded-2xl overflow-hidden border border-white/15 bg-black/40 p-2">
+                <img id="lightboxImg" src="" alt="" class="max-h-[74vh] max-w-full object-contain rounded-xl">
+                <div id="lightboxFallback" class="hidden flex-col items-center justify-center text-center px-6 py-12 text-white/85">
+                    <svg class="w-10 h-10 mb-3 opacity-60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <p id="lightboxFallbackCaption" class="text-base font-medium"></p>
+                    <p id="lightboxFallbackFile" class="mt-1.5 text-xs font-mono text-white/55 px-2.5 py-1 rounded-full bg-white/10 border border-white/10"></p>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center gap-3 text-center">
+                <span id="lightboxCounter" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 border border-white/15 text-white/90 tabular-nums">1 / 9</span>
+                <p id="lightboxCaption" class="text-white/90 text-sm font-medium"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Frosted Toast Notification -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 px-4 py-2.5 rounded-full text-xs font-medium tracking-wide text-white bg-slate-900/85 backdrop-blur-xl border border-white/15 shadow-2xl flex items-center gap-2">
+        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toastMessage">Copied</span>
+    </div>
+
+    <script>
+        (function () {
+            /* =========================================================
+               1. Cursor-Tracking Liquid-Glow Hover Sheen
+               ========================================================= */
+            document.querySelectorAll('.liquid-glow').forEach((el) => {
+                el.addEventListener('mousemove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                });
+            });
+
+            /* =========================================================
+               2. Toast Notification Helper
+               ========================================================= */
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            let toastTimer = null;
+
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-4');
+                }, 2200);
+            }
+
+            /* =========================================================
+               3. Interactive Profile Photo Preview
+               ========================================================= */
+            const avatarTrigger = document.getElementById('avatarTrigger');
+            const avatarInput = document.getElementById('avatarInput');
+            const avatarPreview = document.getElementById('avatarPreview');
+            const avatarMonogram = document.getElementById('avatarMonogram');
+
+            avatarTrigger.addEventListener('click', () => avatarInput.click());
+
+            avatarInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                try {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        avatarPreview.src = event.target.result;
+                        avatarPreview.classList.remove('hidden');
+                        avatarMonogram.classList.add('hidden');
+                        showToast('Profile photo updated');
+                    };
+                    reader.readAsDataURL(file);
+                } catch (err) {
+                    showToast('Could not preview photo');
+                }
+            });
+
+            /* =========================================================
+               4. One-Click Email Copy
+               ========================================================= */
+            document.getElementById('copyEmailBtn').addEventListener('click', () => {
+                try {
+                    const temp = document.createElement('textarea');
+                    temp.value = 'ray225212@gmail.com';
+                    temp.setAttribute('readonly', '');
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast('Email copied to clipboard');
+                } catch (err) {
+                    showToast('Unable to copy email');
+                }
+            });
+
+            /* =========================================================
+               5. Light/Dark Glass Toggle & Print PDF
+               ========================================================= */
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const themeIconDark = document.getElementById('themeIconDark');
+            const themeIconLight = document.getElementById('themeIconLight');
+            const themeLabel = document.getElementById('themeLabel');
+
+            themeToggleBtn.addEventListener('click', () => {
+                const isLight = document.body.classList.toggle('light-glass');
+                themeIconDark.classList.toggle('hidden', isLight);
+                themeIconLight.classList.toggle('hidden', !isLight);
+                themeLabel.textContent = isLight ? 'Dark Glass' : 'Light Glass';
+            });
+
+            document.getElementById('printBtn').addEventListener('click', () => {
+                window.print();
+            });
+
+            /* =========================================================
+               6. 100% Manual Campus Gallery Slider + Local Photo Preview
+               ========================================================= */
+            const galleryItems = [
+                { file: '1000019682_2.jpg', src: '1000019682_2.jpg', caption: 'MBA Programme College, TMBU Bhagalpur', contain: false, loaded: false },
+                { file: '1000019690.jpg',   src: '1000019690.jpg',   caption: 'Marwari College Main Gate & Campus', contain: false, loaded: false },
+                { file: '1000019693.jpg',   src: '1000019693.jpg',   caption: 'Marwari College Entrance Block', contain: false, loaded: false },
+                { file: '1000019694.jpg',   src: '1000019694.jpg',   caption: 'Marwari College Courtyard & Garden', contain: false, loaded: false },
+                { file: '1000019695.jpg',   src: '1000019695.jpg',   caption: 'Marwari College Academic Building', contain: false, loaded: false },
+                { file: '1000019698.jpg',   src: '1000019698.jpg',   caption: 'Marwari College Campus View', contain: false, loaded: false },
+                { file: '1000019686.jpg',   src: '1000019686.jpg',   caption: 'Marwari College IT / BIT Block', contain: false, loaded: false },
+                { file: '1000019703.jpg',   src: '1000019703.jpg',   caption: 'Campus Batchmates', contain: false, loaded: false },
+                { file: '1000019699.jpg',   src: '1000019699.jpg',   caption: 'Marwari College Bhagalpur Official Emblem', contain: true, loaded: false }
+            ];
+
+            const galleryTrack = document.getElementById('galleryTrack');
+            const thumbnailStrip = document.getElementById('thumbnailStrip');
+            const slideCounter = document.getElementById('slideCounter');
+            const slideCaption = document.getElementById('slideCaption');
+            const sliderViewport = document.getElementById('sliderViewport');
+            const campusBgImg = document.getElementById('campusBgImg');
+            const bbaCrestImg = document.getElementById('bbaCrestImg');
+            const bbaCrestFallback = document.getElementById('bbaCrestFallback');
+
+            let currentIndex = 0;
+            let dragStartX = 0;
+            let isDragging = false;
+            let didDrag = false;
+
+            const slideRefs = [];
+            const thumbRefs = [];
+
+            function renderGallery() {
+                galleryTrack.innerHTML = '';
+                thumbnailStrip.innerHTML = '';
+                slideRefs.length = 0;
+                thumbRefs.length = 0;
+
+                galleryItems.forEach((item, idx) => {
+                    // Slide Container
+                    const slide = document.createElement('div');
+                    slide.className = `gallery-slide relative h-full w-full flex items-center justify-center ${item.contain ? 'bg-white/[0.06] p-6' : 'bg-white/[0.03]'}`;
+
+                    // Slide Image
+                    const img = document.createElement('img');
+                    img.src = item.src;
+                    img.alt = item.caption;
+                    img.draggable = false;
+                    img.className = item.contain
+                        ? 'max-h-full max-w-full object-contain rounded-xl shadow-lg'
+                        : 'w-full h-full object-cover';
+
+                    // Frosted Placeholder Card (shown cleanly if image cannot load in sandbox)
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'hidden flex-col items-center justify-center text-center px-6 py-8 max-w-sm';
+                    placeholder.innerHTML = `
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6 text-primary opacity-75" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </div>
+                        <p class="text-primary text-sm font-semibold">${item.caption}</p>
+                        <p class="mt-1.5 text-[11px] font-mono text-muted px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/10">${item.file}</p>
+                        <p class="mt-2.5 text-[11px] text-muted">Place this file next to index.html or click "Preview Local Photos"</p>
+                    `;
+
+                    img.onload = () => {
+                        item.loaded = true;
+                        img.classList.remove('hidden');
+                        placeholder.classList.add('hidden');
+                        placeholder.classList.remove('flex');
+                    };
+                    img.onerror = () => {
+                        item.loaded = false;
+                        img.classList.add('hidden');
+                        placeholder.classList.remove('hidden');
+                        placeholder.classList.add('flex');
+                    };
+
+                    slide.appendChild(img);
+                    slide.appendChild(placeholder);
+                    slide.addEventListener('click', () => {
+                        if (!didDrag) openLightbox(idx);
+                    });
+                    galleryTrack.appendChild(slide);
+                    slideRefs.push({ img, placeholder });
+
+                    // Thumbnail Button
+                    const thumbBtn = document.createElement('button');
+                    thumbBtn.type = 'button';
+                    thumbBtn.setAttribute('aria-label', `View photo ${idx + 1}`);
+                    thumbBtn.className = `relative shrink-0 w-16 h-11 sm:w-20 sm:h-12 rounded-xl overflow-hidden border-2 bg-white/[0.08] flex items-center justify-center transition-all cursor-pointer ${idx === currentIndex ? 'border-white opacity-100' : 'border-transparent opacity-55 hover:opacity-85'}`;
+
+                    const thumbImg = document.createElement('img');
+                    thumbImg.src = item.src;
+                    thumbImg.alt = '';
+                    thumbImg.className = item.contain ? 'w-full h-full object-contain bg-white/90 p-0.5' : 'w-full h-full object-cover';
+
+                    const thumbNum = document.createElement('span');
+                    thumbNum.className = 'hidden text-xs font-semibold text-primary opacity-80';
+                    thumbNum.textContent = String(idx + 1);
+
+                    thumbImg.onload = () => {
+                        thumbImg.classList.remove('hidden');
+                        thumbNum.classList.add('hidden');
+                    };
+                    thumbImg.onerror = () => {
+                        thumbImg.classList.add('hidden');
+                        thumbNum.classList.remove('hidden');
+                    };
+
+                    thumbBtn.appendChild(thumbImg);
+                    thumbBtn.appendChild(thumbNum);
+                    thumbBtn.addEventListener('click', () => goToSlide(idx));
+                    thumbnailStrip.appendChild(thumbBtn);
+                    thumbRefs.push({ btn: thumbBtn, img: thumbImg, num: thumbNum });
+                });
+            }
+
+            // Update Slider UI (Strictly Horizontal scrollLeft — NEVER scrollIntoView!)
+            function updateSliderUI() {
+                galleryTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+                slideCounter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+                slideCaption.textContent = galleryItems[currentIndex].caption;
+
+                thumbRefs.forEach((ref, idx) => {
+                    if (idx === currentIndex) {
+                        ref.btn.classList.add('border-white', 'opacity-100');
+                        ref.btn.classList.remove('border-transparent', 'opacity-55');
+                        // Center active thumbnail horizontally inside the strip only
+                        const targetLeft = ref.btn.offsetLeft - (thumbnailStrip.clientWidth / 2) + (ref.btn.clientWidth / 2);
+                        thumbnailStrip.scrollLeft = Math.max(0, targetLeft);
+                    } else {
+                        ref.btn.classList.remove('border-white', 'opacity-100');
+                        ref.btn.classList.add('border-transparent', 'opacity-55');
+                    }
+                });
+            }
+
+            function goToSlide(index) {
+                currentIndex = (index + galleryItems.length) % galleryItems.length;
+                updateSliderUI();
+                if (!lightbox.classList.contains('hidden')) {
+                    updateLightboxUI();
+                }
+            }
+
+            document.getElementById('prevSlideBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(currentIndex - 1);
+            });
+
+            document.getElementById('nextSlideBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(currentIndex + 1);
+            });
+
+            // Touch & Mouse Drag Swiping
+            function handleDragStart(clientX) {
+                isDragging = true;
+                didDrag = false;
+                dragStartX = clientX;
+            }
+
+            function handleDragEnd(clientX) {
+                if (!isDragging) return;
+                isDragging = false;
+                const diff = clientX - dragStartX;
+                if (Math.abs(diff) > 45) {
+                    didDrag = true;
+                    if (diff < 0) goToSlide(currentIndex + 1);
+                    else goToSlide(currentIndex - 1);
+                }
+            }
+
+            sliderViewport.addEventListener('touchstart', (e) => handleDragStart(e.touches[0].clientX), { passive: true });
+            sliderViewport.addEventListener('touchend', (e) => handleDragEnd(e.changedTouches[0].clientX));
+            sliderViewport.addEventListener('mousedown', (e) => handleDragStart(e.clientX));
+            window.addEventListener('mouseup', (e) => {
+                if (isDragging) handleDragEnd(e.clientX);
+            });
+
+            // Local Photos Preview File Picker
+            const localPhotosBtn = document.getElementById('localPhotosBtn');
+            const localPhotosInput = document.getElementById('localPhotosInput');
+
+            localPhotosBtn.addEventListener('click', () => localPhotosInput.click());
+
+            localPhotosInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+
+                const unmatchedFiles = [];
+                let matchedCount = 0;
+
+                files.forEach((file) => {
+                    const lowerName = file.name.toLowerCase();
+                    const objectUrl = URL.createObjectURL(file);
+
+                    // Check if it matches the background image
+                    if (lowerName === '1000019682_2.jpg' || lowerName === '1000019682.jpg') {
+                        campusBgImg.src = objectUrl;
+                    }
+
+                    // Check if it matches the BBA college emblem
+                    if (lowerName === '1000019699.jpg') {
+                        bbaCrestImg.src = objectUrl;
+                        bbaCrestImg.classList.remove('hidden');
+                        bbaCrestFallback.classList.add('hidden');
+                    }
+
+                    // Match by exact filename in galleryItems
+                    const matchIdx = galleryItems.findIndex((item) => item.file.toLowerCase() === lowerName);
+                    if (matchIdx !== -1) {
+                        applyPhotoToSlide(matchIdx, objectUrl);
+                        matchedCount++;
+                    } else {
+                        unmatchedFiles.push(objectUrl);
+                    }
+                });
+
+                // Load any remaining selected photos in order into unloaded slots
+                let nextSlot = 0;
+                unmatchedFiles.forEach((url) => {
+                    while (nextSlot < galleryItems.length && galleryItems[nextSlot].loaded) {
+                        nextSlot++;
+                    }
+                    if (nextSlot < galleryItems.length) {
+                        applyPhotoToSlide(nextSlot, url);
+                        if (nextSlot === 0 && !campusBgImg.classList.contains('loaded')) {
+                            campusBgImg.src = url;
+                        }
+                        matchedCount++;
+                        nextSlot++;
+                    }
+                });
+
+                showToast(`Loaded ${matchedCount} local photo${matchedCount === 1 ? '' : 's'}`);
+            });
+
+            function applyPhotoToSlide(idx, url) {
+                galleryItems[idx].src = url;
+                galleryItems[idx].loaded = true;
+                slideRefs[idx].img.src = url;
+                thumbRefs[idx].img.src = url;
+            }
+
+            /* =========================================================
+               7. Frosted Glass Fullscreen Lightbox
+               ========================================================= */
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxFallback = document.getElementById('lightboxFallback');
+            const lightboxFallbackCaption = document.getElementById('lightboxFallbackCaption');
+            const lightboxFallbackFile = document.getElementById('lightboxFallbackFile');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+
+            function updateLightboxUI() {
+                const item = galleryItems[currentIndex];
+                lightboxCaption.textContent = item.caption;
+                lightboxCounter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+
+                if (item.loaded) {
+                    lightboxImg.src = item.src;
+                    lightboxImg.alt = item.caption;
+                    lightboxImg.classList.remove('hidden');
+                    lightboxFallback.classList.add('hidden');
+                    lightboxFallback.classList.remove('flex');
+                } else {
+                    lightboxImg.classList.add('hidden');
+                    lightboxFallbackCaption.textContent = item.caption;
+                    lightboxFallbackFile.textContent = item.file;
+                    lightboxFallback.classList.remove('hidden');
+                    lightboxFallback.classList.add('flex');
+                }
+            }
+
+            function openLightbox(index) {
+                currentIndex = index;
+                updateSliderUI();
+                updateLightboxUI();
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+            document.getElementById('lightboxPrev').addEventListener('click', () => goToSlide(currentIndex - 1));
+            document.getElementById('lightboxNext').addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            // Keyboard Navigation (Only when Lightbox is Open)
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('hidden')) return;
+                if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+                else if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+                else if (e.key === 'Escape') closeLightbox();
+            });
+
+            // Initialize Gallery (Zero Autoplay, Zero Auto-Scroll)
+            renderGallery();
+            updateSliderUI();
+        })();
+    </script>
+</body>
+</html>
